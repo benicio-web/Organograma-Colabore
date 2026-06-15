@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/benic/Downloads/organograma-colabore_5.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organograma — Colégio Colabore</title>
+<style>
+  :root{
+    --navy:#1F3A5F; --head:#2E5984; --teal:#1D9E75; --amber:#E0A200; --red:#D33A2C;
+    --ink:#1c1c1c; --muted:#6b6b6b; --line:#e2e2e0; --bg:#f6f6f4; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+  header h1{font-size:16px;font-weight:600;margin:0;flex:1;min-width:200px}
+  header .logo{width:26px;height:26px;border-radius:6px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer}
+  .btn:hover{background:rgba(255,255,255,.22)}
+  .btn.primary{background:var(--teal);border-color:var(--teal)}
+  .legend{display:flex;gap:14px;align-items:center;padding:8px 18px;font-size:12px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+  .g{background:var(--teal)} .y{background:var(--amber)} .r{background:var(--red)} .n{background:#bbb}
+  #tree{padding:18px;max-width:1100px;margin:0 auto}
+  .node{margin:6px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px}
+  .card.y{border-left-color:var(--amber)} .card.r{border-left-color:var(--red)} .card.n{border-left-color:#bbb}
+  .toggle{cursor:pointer;user-select:none;width:18px;color:var(--muted);font-size:12px;padding-top:2px}
+  .body{flex:1;min-width:0}
+  .gh{font-size:11px;color:#fff;background:var(--head);border-radius:5px;padding:1px 7px;font-weight:600;margin-right:6px}
+  .name{font-weight:600;font-size:15px}
+  .type{font-size:11px;color:var(--muted);margin-left:6px}
+  .leader{font-size:13px;color:var(--muted);margin-top:2px}
+  .meta{font-size:12px;color:var(--muted);margin-top:5px;display:flex;gap:14px;flex-wrap:wrap}
+  .pos{font-size:12px;margin-top:6px}
+  .pos span{display:inline-block;background:#eef3ef;border:1px solid #dce7e0;border-radius:20px;padding:2px 9px;margin:2px 4px 0 0}
+  .pos span.vaga{background:#fbeceb;border-color:#f3d4d1;color:#a33}
+  .acts{font-size:12px;color:#444;margin-top:6px;line-height:1.5}
+  .actions{display:flex;gap:5px;flex-wrap:wrap}
+  .mini{font-size:12px;border:1px solid var(--line);background:#fafafa;border-radius:6px;padding:3px 8px;cursor:pointer;color:#333}
+  .mini:hover{background:#f0f0f0}
+  .children{margin-left:26px;border-left:1px dashed #d3d3d0;padding-left:14px;margin-top:4px}
+  .hidden{display:none}
+  /* organograma (top-down) */
+  .chartwrap{overflow:auto;padding:10px}
+  .chart{display:inline-block;min-width:100%}
+  .chart ul{display:flex;justify-content:center;padding-top:22px;position:relative;margin:0}
+  .chart li{list-style:none;position:relative;padding:22px 6px 0;display:flex;flex-direction:column;align-items:center}
+  .chart li::before,.chart li::after{content:'';position:absolute;top:0;right:50%;border-top:1px solid #c9c9c6;width:50%;height:22px}
+  .chart li::after{right:auto;left:50%;border-left:1px solid #c9c9c6}
+  .chart li:only-child::before,.chart li:only-child::after{display:none}
+  .chart li:only-child{padding-top:22px}
+  .chart li:first-child::before,.chart li:last-child::after{border:0 none}
+  .chart li:last-child::before{border-right:1px solid #c9c9c6;border-radius:0 6px 0 0}
+  .chart li:first-child::after{border-radius:6px 0 0 0}
+  .chart ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:1px solid #c9c9c6;width:0;height:22px}
+  .chart>ul{padding-top:0}
+  .chart>ul>li:only-child{padding-top:0}
+  .obox{width:206px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:8px 11px;text-align:left}
+  .obox.y{border-left-color:var(--amber)} .obox.r{border-left-color:var(--red)} .obox.n{border-left-color:#bbb}
+  .ohead{display:flex;justify-content:space-between;align-items:center}
+  .odot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .odot.g{background:var(--teal)} .odot.y{background:var(--amber)} .odot.r{background:var(--red)} .odot.n{background:#bbb}
+  .oname{font-weight:600;font-size:13px;margin-top:3px;line-height:1.25}
+  .oleader{font-size:11px;color:var(--muted);margin-top:2px}
+  .opeople{font-size:11px;color:#444;margin-top:3px;line-height:1.4}
+  .oact{display:flex;gap:4px;margin-top:6px}
+  /* Opção A — duas colunas */
+  .cols{display:flex;gap:26px;justify-content:center;align-items:flex-start;padding-top:20px;position:relative}
+  .cols::before{content:'';position:absolute;top:0;left:50%;width:1px;height:20px;background:#c9c9c6}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .vrow{display:flex;flex-direction:column;align-items:flex-start}
+  .vsub{margin-left:16px;border-left:1px dashed #c9c9c6;padding-left:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:30px 14px;overflow:auto}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:12px;width:100%;max-width:620px;padding:20px}
+  .modal h2{margin:0 0 14px;font-size:17px;color:var(--navy)}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 3px}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:14px;font-family:inherit}
+  textarea{min-height:60px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .poslist{margin-top:8px}
+  .posrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:7px;margin-bottom:6px;font-size:13px}
+  .posrow .grow{flex:1}
+  .danger{color:var(--red);border-color:#eecbc7}
+  @page{size:landscape;margin:8mm}
+  @media print{
+    header,.legend,.actions,.toggle,.oact{display:none!important}
+    .children{display:block!important}
+    .chartwrap{overflow:visible!important}
+    body{background:#fff}
+    .card,.obox,.vrow{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">C</div>
+  <h1>Colégio Colabore — Organograma e Controle de Processos</h1>
+  <button class="btn primary" id="vorg" onclick="setView(&#39;org&#39;)">Organograma</button>
+  <button class="btn" id="vlist" onclick="setView(&#39;list&#39;)">Lista</button>
+  <button class="btn" onclick="expandAll(true)">Expandir tudo</button>
+  <button class="btn" onclick="expandAll(false)">Recolher tudo</button>
+  <button class="btn" onclick="window.print()">Imprimir</button>
+  <button class="btn" onclick="exportJSON()">Exportar JSON</button>
+  <button class="btn" onclick="document.getElementById(&#39;imp&#39;).click()">Importar JSON</button>
+  <button class="btn primary" onclick="resetData()">Restaurar padrão</button>
+  <input type="file" id="imp" accept="application/json" class="hidden" onchange="importJSON(event)">
+</header>
+
+<div class="legend">
+  <span><i class="dot g"></i>Saudável</span>
+  <span><i class="dot y"></i>Atenção</span>
+  <span><i class="dot r"></i>Crítico</span>
+  <span><i class="dot n"></i>A definir</span>
+  <span style="margin-left:auto">O código GH de cada caixa é o do líder + o número dela. Dados salvos no seu navegador.</span>
+</div>
+
+<div id="tree"><div class="chartwrap"><div class="chart"><ul><li><div class="obox g">
+    <div class="ohead"><span class="gh">1</span><span class="odot g"></span></div>
+    <div class="oname">Assembleia de Sócios (CEC)</div>
+    <div class="oleader">Líder: Mantenedores</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;root&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;root&#39;)">▼</button>
+    </div></div><ul><li><div class="obox y">
+    <div class="ohead"><span class="gh">1.1</span><span class="odot y"></span></div>
+    <div class="oname">Presidente</div>
+    <div class="oleader">Líder: Antônio Tomaz</div>
+    <div class="opeople">Antônio Tomaz</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;pres&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;pres&#39;)">▼</button>
+    </div></div><ul><li><div class="obox y">
+    <div class="ohead"><span class="gh">1.1.1</span><span class="odot y"></span></div>
+    <div class="oname">Diretora Geral</div>
+    <div class="oleader">Líder: Mariana Luz</div>
+    <div class="opeople">Mariana Luz</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;dg&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;dg&#39;)">▼</button>
+    </div></div><div class="cols"><div class="col"><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.1</span><span class="odot g"></span></div>
+    <div class="oname">Coord. Pedagógica — EI + Bilíngue</div>
+    <div class="oleader">Líder: Acsa</div>
+    <div class="opeople">Acsa</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;cei&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;cei&#39;)">▼</button>
+    </div></div><div class="vsub"><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.1.1</span><span class="odot g"></span></div>
+    <div class="oname">Professores — EI / Bilíngue</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;pei&#39;)">✎ Editar</button>
+      
+    </div></div></div></div></div><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.2</span><span class="odot g"></span></div>
+    <div class="oname">Coord. Pedagógica — EF1</div>
+    <div class="oleader">Líder: Shayene</div>
+    <div class="opeople">Shayene</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;cef1&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;cef1&#39;)">▼</button>
+    </div></div><div class="vsub"><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.2.1</span><span class="odot g"></span></div>
+    <div class="oname">Professores — EF1</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;pef1&#39;)">✎ Editar</button>
+      
+    </div></div></div></div></div><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.3</span><span class="odot g"></span></div>
+    <div class="oname">Coord. Pedagógica — EF2 + EM</div>
+    <div class="oleader">Líder: Bárbara</div>
+    <div class="opeople">Bárbara</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;cef2&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;cef2&#39;)">▼</button>
+    </div></div><div class="vsub"><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.3.1</span><span class="odot g"></span></div>
+    <div class="oname">Professores — EF2 / EM</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;pef2&#39;)">✎ Editar</button>
+      
+    </div></div></div></div></div><div class="vrow"><div class="obox y">
+    <div class="ohead"><span class="gh">1.1.1.4</span><span class="odot y"></span></div>
+    <div class="oname">Coordenação de Ensino (método)</div>
+    <div class="oleader">Líder: Raquel</div>
+    <div class="opeople">Raquel</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;cens&#39;)">✎ Editar</button>
+      
+    </div></div></div></div><div class="col"><div class="vrow"><div class="obox r">
+    <div class="ohead"><span class="gh">1.1.1.5</span><span class="odot r"></span></div>
+    <div class="oname">Orientação Educacional</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;orient&#39;)">✎ Editar</button>
+      
+    </div></div></div><div class="vrow"><div class="obox r">
+    <div class="ohead"><span class="gh">1.1.1.6</span><span class="odot r"></span></div>
+    <div class="oname">Coord. Administrativo-Financeira</div>
+    <div class="oleader">Líder: Tarcísio</div>
+    <div class="opeople">Tarcísio, Verônica</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;caf&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;caf&#39;)">▼</button>
+    </div></div><div class="vsub"><div class="vrow"><div class="obox y">
+    <div class="ohead"><span class="gh">1.1.1.6.1</span><span class="odot y"></span></div>
+    <div class="oname">Secretaria Escolar</div>
+    <div class="oleader">Líder: Cristiane</div>
+    <div class="opeople">Cristiane, Tamara</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;sec&#39;)">✎ Editar</button>
+      
+    </div></div></div><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.6.2</span><span class="odot g"></span></div>
+    <div class="oname">Serviços Gerais / Manutenção / Limpeza</div>
+    <div class="oleader">Líder: —</div>
+    <div class="opeople">Clarissa, Jessika, Thiago</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;serv&#39;)">✎ Editar</button>
+      
+    </div></div></div><div class="vrow"><div class="obox g">
+    <div class="ohead"><span class="gh">1.1.1.6.3</span><span class="odot g"></span></div>
+    <div class="oname">Estagiários / Jovem Aprendiz (adm)</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;est&#39;)">✎ Editar</button>
+      
+    </div></div></div></div></div><div class="vrow"><div class="obox y">
+    <div class="ohead"><span class="gh">1.1.1.7</span><span class="odot y"></span></div>
+    <div class="oname">Auxiliares de Educação</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;auxed&#39;)">✎ Editar</button>
+      
+    </div></div></div></div></div></li></ul></li><li><div class="obox g">
+    <div class="ohead"><span class="gh">1.2</span><span class="odot g"></span></div>
+    <div class="oname">Diretora Administrativa</div>
+    <div class="oleader">Líder: Nívia Patterson</div>
+    <div class="opeople">Nívia Patterson</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;dadm&#39;)">✎ Editar</button>
+      <button class="mini" onclick="toggle(&#39;dadm&#39;)">▼</button>
+    </div></div><ul><li><div class="obox y">
+    <div class="ohead"><span class="gh">1.2.1</span><span class="odot y"></span></div>
+    <div class="oname">Consultoria Pedagógica</div>
+    <div class="oleader">Líder: —</div>
+    
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;consult&#39;)">✎ Editar</button>
+      
+    </div></div></li></ul></li><li><div class="obox r">
+    <div class="ohead"><span class="gh">1.3</span><span class="odot r"></span></div>
+    <div class="oname">Diretora Financeira</div>
+    <div class="oleader">Líder: Fabrícia Lins</div>
+    <div class="opeople">Fabrícia Lins</div>
+    <div class="oact">
+      <button class="mini" onclick="openNode(&#39;dfin&#39;)">✎ Editar</button>
+      
+    </div></div></li></ul></li></ul></div></div></div>
+
+<!-- Modal: editar nó -->
+<div class="overlay" id="nodeOverlay">
+  <div class="modal">
+    <h2 id="nodeTitle">Editar área</h2>
+    <label>Nome *</label>
+    <input id="f_name">
+    <div class="row2">
+      <div><label>Líder</label><input id="f_leader"></div>
+      <div><label>Tipo</label>
+        <select id="f_type">
+          <option value="">Área / Coordenação</option>
+          <option value="gov">Governança / Mantenedora</option>
+          <option value="dir">Direção</option>
+          <option value="oper">Operação / Apoio</option>
+          <option value="ext">Externo</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label>Saúde</label>
+        <select id="f_health">
+          <option value="green">🟢 Saudável</option>
+          <option value="yellow">🟡 Atenção</option>
+          <option value="red">🔴 Crítico</option>
+          <option value="">— A definir</option>
+        </select>
+      </div>
+      <div><label>Orçamento / custo (R$/mês)</label><input id="f_budget" type="number"></div>
+    </div>
+    <label>Atividades (uma por linha)</label>
+    <textarea id="f_activities"></textarea>
+    <label>Competências (separadas por vírgula)</label>
+    <input id="f_skills">
+    <label>Processos a mapear (uma por linha)</label>
+    <textarea id="f_processes"></textarea>
+
+    <label style="margin-top:14px;font-weight:600;color:var(--ink)">Posições / Pessoas</label>
+    <div class="poslist" id="poslist"></div>
+    <button class="mini" onclick="addPos()">+ Adicionar posição</button>
+
+    <div class="modal-actions">
+      <button class="btn" style="background:#fff;color:var(--red);border:1px solid #eecbc7;margin-right:auto" onclick="delFromModal()">Excluir caixa</button>
+      <button class="btn" style="background:#fff;color:var(--navy);border:1px solid var(--navy)" onclick="addChildFromModal()">+ Subordinada</button>
+      <button class="btn" style="background:#eee;color:#333" onclick="closeNode()">Cancelar</button>
+      <button class="btn primary" onclick="saveNode()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const HEALTH={green:'g',yellow:'y',red:'r','':'n'};
+const TYPELBL={gov:'Governança',dir:'Direção',oper:'Operação / Apoio',ext:'Externo','':'Coordenação / Área'};
+const KEY='colabore_org_v1';
+
+const DEFAULT={
+ id:'root',name:'Assembleia de Sócios (CEC)',leader:'Mantenedores',health:'green',type:'gov',budget:0,
+ activities:['Aprovar diretrizes e orçamento','Prestação de contas','Eleger conselhos'],skills:[],processes:[],
+ positions:[],children:[
+  {id:'pres',name:'Presidente',leader:'Antônio Tomaz',health:'yellow',type:'gov',budget:0,
+   activities:['Representar a instituição','Supervisão estratégica'],skills:[],processes:['Definir alçadas e procurações'],
+   positions:[{name:'Presidente',filled:true,successor:'',jd:'',skills:[],volunteers:['Antônio Tomaz'],hours:0}],
+   children:[
+    {id:'dg',name:'Diretora Geral',leader:'Mariana Luz',health:'yellow',type:'dir',budget:9402,
+     activities:['Gestão pedagógica e administrativa','Atendimento de pais','Supervisão geral'],skills:[],
+     processes:['Definir o que delega ao braço financeiro'],
+     positions:[{name:'Diretora Geral',filled:true,successor:'',jd:'Registrada como Dir. Pedagógico — regularizar',skills:[],volunteers:['Mariana Luz'],hours:40}],
+     children:[
+      {id:'cei',name:'Coord. Pedagógica — EI + Bilíngue',leader:'Acsa',health:'green',type:'',budget:3593,
+       activities:['Coordenação da Educação Infantil','Programa bilíngue'],skills:[],processes:[],
+       positions:[{name:'Coordenadora',filled:true,successor:'',jd:'Cargo na folha: Coord. de Inglês (reconciliar)',skills:[],volunteers:['Acsa'],hours:0}],
+       children:[{id:'pei',name:'Professores — EI / Bilíngue',leader:'',health:'green',type:'oper',budget:0,activities:['Regência EI','Bilíngue'],skills:[],processes:[],positions:[],children:[]}]},
+      {id:'cef1',name:'Coord. Pedagógica — EF1',leader:'Shayene',health:'green',type:'',budget:4291,
+       activities:['Coordenação do Fundamental 1'],skills:[],processes:[],
+       positions:[{name:'Coordenadora',filled:true,successor:'',jd:'Mais bem remunerada; sobreposição de EI',skills:[],volunteers:['Shayene'],hours:0}],
+       children:[{id:'pef1',name:'Professores — EF1',leader:'',health:'green',type:'oper',budget:0,activities:['Regência EF1'],skills:[],processes:[],positions:[],children:[]}]},
+      {id:'cef2',name:'Coord. Pedagógica — EF2 + EM',leader:'Bárbara',health:'green',type:'',budget:2766,
+       activities:['Coordenação do Fundamental 2 e Médio'],skills:[],processes:[],
+       positions:[{name:'Coordenadora',filled:true,successor:'',jd:'Acúmulo: também leciona Português',skills:[],volunteers:['Bárbara'],hours:0}],
+       children:[{id:'pef2',name:'Professores — EF2 / EM',leader:'',health:'green',type:'oper',budget:0,activities:['Disciplinas EF2/EM'],skills:[],processes:[],positions:[],children:[]}]},
+      {id:'cens',name:'Coordenação de Ensino (método)',leader:'Raquel',health:'yellow',type:'',budget:2353,
+       activities:['Detém o manual pedagógico','Revisão de avaliações'],skills:[],processes:['Documentar o método (risco de pessoa-chave)'],
+       positions:[{name:'Coordenadora de Ensino',filled:true,successor:'',jd:'2 dias/semana; mora em Macaé',skills:[],volunteers:['Raquel'],hours:0}],children:[]},
+      {id:'orient',name:'Orientação Educacional',leader:'',health:'red',type:'',budget:0,
+       activities:['Orientação e inclusão (hoje absorvida pela Direção)'],skills:[],processes:['Decidir contratação real vs. redistribuição'],
+       positions:[{name:'Orientador(a)',filled:false,successor:'',jd:'Vaga — ocupada como "fachada"',skills:[],volunteers:[],hours:0}],children:[]},
+      {id:'caf',name:'Coord. Administrativo-Financeira',leader:'Tarcísio',health:'red',type:'',budget:5108,
+       activities:['Administrativo','Financeiro','RH','Compras','Manutenção'],skills:[],
+       processes:['Mapear pagamentos e acessos','Plano de transição (substituição definida)'],
+       positions:[{name:'Coordenador Adm-Financeiro',filled:true,successor:'',jd:'Substituição definida',skills:[],volunteers:['Tarcísio'],hours:0},
+                  {name:'Auxiliar de coordenação',filled:true,successor:'',jd:'',skills:[],volunteers:['Verônica'],hours:0}],
+       children:[
+        {id:'sec',name:'Secretaria Escolar',leader:'Cristiane',health:'yellow',type:'oper',budget:2543,
+         activities:['Secretaria','Matrículas','Atendimento'],skills:[],processes:['Resolver reporte duplo'],
+         positions:[{name:'Secretária escolar',filled:true,successor:'',jd:'Pessoa-chave',skills:[],volunteers:['Cristiane'],hours:0},
+                    {name:'Recepcionista',filled:true,successor:'',jd:'',skills:[],volunteers:['Tamara'],hours:0}],children:[]},
+        {id:'serv',name:'Serviços Gerais / Manutenção / Limpeza',leader:'',health:'green',type:'oper',budget:0,
+         activities:['Limpeza','Manutenção'],skills:[],processes:['Criar mapa de tarefas (diária/semanal/mensal)'],
+         positions:[{name:'Auxiliares',filled:true,successor:'',jd:'',skills:[],volunteers:['Clarissa','Jessika','Thiago'],hours:0}],children:[]},
+        {id:'est',name:'Estagiários / Jovem Aprendiz (adm)',leader:'',health:'green',type:'oper',budget:0,
+         activities:['Apoio administrativo'],skills:[],processes:['Definir política de estágio'],positions:[],children:[]}
+       ]},
+      {id:'auxed',name:'Auxiliares de Educação',leader:'',health:'yellow',type:'oper',budget:0,
+       activities:['Apoio às turmas'],skills:[],processes:['DECISÃO: alocar por segmento (pedagógico) ou pool'],positions:[],children:[]}
+     ]}
+   ]},
+  {id:'dadm',name:'Diretora Administrativa',leader:'Nívia Patterson',health:'green',type:'gov',budget:0,
+   activities:['Marketing','Descontos','Matrículas'],skills:[],processes:['Migrar para papel de conselho'],
+   positions:[{name:'Diretora Administrativa',filled:true,successor:'',jd:'Vínculo CLT de professora dormente a revisar',skills:[],volunteers:['Nívia Patterson'],hours:0}],
+   children:[
+     {id:'consult',name:'Consultoria Pedagógica',leader:'',health:'yellow',type:'ext',budget:2000,
+      activities:['Detém o método (base Bloom)','Treina (remoto)'],skills:[],processes:['Decisão de renovação semestral'],
+      positions:[{name:'Consultor externo',filled:true,successor:'',jd:'Conflito de interesse: parente da Dir. Adm',skills:[],volunteers:[],hours:0}],children:[]}
+   ]},
+  {id:'dfin',name:'Diretora Financeira',leader:'Fabrícia Lins',health:'red',type:'gov',budget:0,
+   activities:[],skills:[],processes:['Definir função real ou remover da estrutura'],
+   positions:[{name:'Diretora Financeira',filled:false,successor:'',jd:'Nominal — não atua',skills:[],volunteers:['Fabrícia Lins'],hours:0}],children:[]}
+ ]
+};
+
+let data=load();
+let collapsed=new Set();
+let view='org';
+let editing=null;       // node being edited
+let editingPositions=[];
+
+function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):structuredClone(DEFAULT);}catch(e){return structuredClone(DEFAULT);}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function resetData(){if(confirm('Restaurar a estrutura padrão do Colabore? Suas edições locais serão perdidas.')){data=structuredClone(DEFAULT);collapsed.clear();save();render();}}
+
+function ghOf(path){return '1'+path.map(i=>'.'+(i+1)).join('');}
+
+function setView(v){
+  view=v;
+  document.getElementById('vorg').className='btn'+(v==='org'?' primary':'');
+  document.getElementById('vlist').className='btn'+(v==='list'?' primary':'');
+  render();
+}
+function render(){ if(view==='org') renderOrg(); else renderList(); }
+function renderList(){
+  const root=document.getElementById('tree');
+  root.innerHTML='';
+  root.appendChild(renderNode(data,[],true));
+}
+function renderOrg(){
+  const root=document.getElementById('tree');
+  root.innerHTML='';
+  const wrap=document.createElement('div');wrap.className='chartwrap';
+  const chart=document.createElement('div');chart.className='chart';
+  const ul=document.createElement('ul');
+  ul.appendChild(orgLi(data,[],true));
+  chart.appendChild(ul);wrap.appendChild(chart);root.appendChild(wrap);
+}
+function boxEl(n,gh,hasKids,isColl){
+  const hc=HEALTH[n.health||''];
+  const people=(n.positions||[]).flatMap(p=>p.volunteers||[]).filter(Boolean).join(', ');
+  const box=document.createElement('div');box.className='obox '+hc;
+  box.innerHTML=`
+    <div class="ohead"><span class="gh">${gh}</span><span class="odot ${hc}"></span></div>
+    <div class="oname">${esc(n.name)}</div>
+    <div class="oleader">Líder: ${esc(n.leader||'—')}</div>
+    ${people?`<div class="opeople">${esc(people)}</div>`:''}
+    <div class="oact">
+      <button class="mini" onclick="openNode('${n.id}')">✎ Editar</button>
+      ${hasKids?`<button class="mini" onclick="toggle('${n.id}')">${isColl?'▶':'▼'}</button>`:''}
+    </div>`;
+  return box;
+}
+const COLSPLIT=4;
+function orgLi(n,path,isRoot){
+  const li=document.createElement('li');
+  const gh=isRoot?'1':ghOf(path);
+  const hasKids=n.children&&n.children.length;
+  const isColl=collapsed.has(n.id);
+  li.appendChild(boxEl(n,gh,hasKids,isColl));
+  if(hasKids&&!isColl){
+    if(n.children.length>COLSPLIT){
+      const cols=document.createElement('div');cols.className='cols';
+      const mid=Math.ceil(n.children.length/2);
+      const colL=document.createElement('div');colL.className='col';
+      const colR=document.createElement('div');colR.className='col';
+      n.children.forEach((c,i)=>{(i<mid?colL:colR).appendChild(vbox(c,path.concat(i)));});
+      cols.appendChild(colL);cols.appendChild(colR);
+      li.appendChild(cols);
+    }else{
+      const cul=document.createElement('ul');
+      n.children.forEach((c,i)=>cul.appendChild(orgLi(c,path.concat(i),false)));
+      li.appendChild(cul);
+    }
+  }
+  return li;
+}
+function vbox(n,path){
+  const gh=ghOf(path);
+  const hasKids=n.children&&n.children.length;
+  const isColl=collapsed.has(n.id);
+  const row=document.createElement('div');row.className='vrow';
+  row.appendChild(boxEl(n,gh,hasKids,isColl));
+  if(hasKids&&!isColl){
+    const sub=document.createElement('div');sub.className='vsub';
+    n.children.forEach((c,i)=>sub.appendChild(vbox(c,path.concat(i))));
+    row.appendChild(sub);
+  }
+  return row;
+}
+function renderNode(n,path,isRoot){
+  const wrap=document.createElement('div');wrap.className='node';
+  const gh = isRoot ? '1' : ghOf(path);
+  const hc=HEALTH[n.health||''];
+  const card=document.createElement('div');card.className='card '+hc;
+  const hasKids=n.children&&n.children.length;
+  const isColl=collapsed.has(n.id);
+  card.innerHTML=`
+    <div class="toggle" onclick="toggle('${n.id}')">${hasKids?(isColl?'▶':'▼'):'•'}</div>
+    <div class="body">
+      <div><span class="gh">${gh}</span><span class="name">${esc(n.name)}</span><span class="type">${TYPELBL[n.type||'']}</span></div>
+      <div class="leader">Líder: ${esc(n.leader||'—')}</div>
+      ${posHTML(n)}
+      ${n.activities&&n.activities.length?`<div class="acts">▸ ${n.activities.map(esc).join(' · ')}</div>`:''}
+      ${n.processes&&n.processes.length?`<div class="acts" style="color:#a06a00">⚙ A mapear: ${n.processes.map(esc).join(' · ')}</div>`:''}
+      <div class="meta">
+        ${n.budget?`<span>R$ ${Number(n.budget).toLocaleString('pt-BR')}/mês</span>`:''}
+        <span class="actions">
+          <button class="mini" onclick="openNode('${n.id}')">✎ Editar</button>
+          <button class="mini" onclick="addChild('${n.id}')">+ Subordinada</button>
+          ${!isRoot?`<button class="mini" onclick="moveNode('${n.id}',-1)">▲</button><button class="mini" onclick="moveNode('${n.id}',1)">▼</button>`:''}
+          ${!isRoot?`<button class="mini danger" onclick="delNode('${n.id}')">⌫</button>`:''}
+        </span>
+      </div>
+    </div>`;
+  wrap.appendChild(card);
+  if(hasKids&&!isColl){
+    const kids=document.createElement('div');kids.className='children';
+    n.children.forEach((c,i)=>kids.appendChild(renderNode(c,path.concat(i),false)));
+    wrap.appendChild(kids);
+  }
+  return wrap;
+}
+function posHTML(n){
+  if(!n.positions||!n.positions.length)return '';
+  let html='<div class="pos">';
+  n.positions.forEach(p=>{
+    const people=(p.volunteers&&p.volunteers.length)?p.volunteers.join(', '):'(vaga)';
+    const cls=(p.filled&&p.volunteers&&p.volunteers.length)?'':'vaga';
+    html+=`<span class="${cls}">${esc(p.name)}: ${esc(people)}</span>`;
+  });
+  return html+'</div>';
+}
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function findNode(id,n=data,parent=null){
+  if(n.id===id)return {node:n,parent};
+  if(n.children)for(const c of n.children){const r=findNode(id,c,n);if(r)return r;}
+  return null;
+}
+function toggle(id){if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);render();}
+function expandAll(open){
+  collapsed.clear();
+  if(!open){(function rec(n){if(n.children&&n.children.length){collapsed.add(n.id);n.children.forEach(rec);}})(data);collapsed.delete(data.id);}
+  render();
+}
+function uid(){return 'n'+Math.random().toString(36).slice(2,8);}
+
+function addChild(pid){
+  const f=findNode(pid);if(!f)return;
+  f.node.children=f.node.children||[];
+  f.node.children.push({id:uid(),name:'Nova área',leader:'',health:'',type:'',budget:0,activities:[],skills:[],processes:[],positions:[],children:[]});
+  collapsed.delete(pid);save();render();
+}
+function delNode(id){
+  if(!confirm('Excluir esta caixa e tudo abaixo dela?'))return;
+  const f=findNode(id);if(!f||!f.parent)return;
+  f.parent.children=f.parent.children.filter(c=>c.id!==id);save();render();
+}
+function moveNode(id,dir){
+  const f=findNode(id);if(!f||!f.parent)return;
+  const arr=f.parent.children;const i=arr.findIndex(c=>c.id===id);const j=i+dir;
+  if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();render();
+}
+
+/* ---- node editor ---- */
+function openNode(id){
+  const f=findNode(id);if(!f)return;editing=f.node;
+  document.getElementById('nodeTitle').textContent='Editar — '+f.node.name;
+  f_name.value=f.node.name||'';f_leader.value=f.node.leader||'';f_type.value=f.node.type||'';
+  f_health.value=f.node.health||'';f_budget.value=f.node.budget||0;
+  f_activities.value=(f.node.activities||[]).join('\n');
+  f_skills.value=(f.node.skills||[]).join(', ');
+  f_processes.value=(f.node.processes||[]).join('\n');
+  editingPositions=JSON.parse(JSON.stringify(f.node.positions||[]));
+  renderPosList();
+  document.getElementById('nodeOverlay').classList.add('open');
+}
+function closeNode(){document.getElementById('nodeOverlay').classList.remove('open');editing=null;}
+function renderPosList(){
+  const box=document.getElementById('poslist');box.innerHTML='';
+  editingPositions.forEach((p,idx)=>{
+    const div=document.createElement('div');div.className='posrow';
+    div.innerHTML=`<input class="grow" placeholder="Cargo" value="${esc(p.name)}" oninput="editingPositions[${idx}].name=this.value">
+      <input class="grow" placeholder="Pessoa(s) — separadas por vírgula" value="${esc((p.volunteers||[]).join(', '))}" oninput="editingPositions[${idx}].volunteers=this.value.split(',').map(s=>s.trim()).filter(Boolean)">
+      <input style="width:60px" type="number" placeholder="h/sem" value="${p.hours||0}" oninput="editingPositions[${idx}].hours=Number(this.value)">
+      <label style="margin:0;font-size:11px;white-space:nowrap"><input type="checkbox" style="width:auto" ${p.filled?'checked':''} onchange="editingPositions[${idx}].filled=this.checked"> ocupada</label>
+      <button class="mini danger" onclick="editingPositions.splice(${idx},1);renderPosList()">⌫</button>`;
+    box.appendChild(div);
+    const jd=document.createElement('input');jd.placeholder='Descrição / observação';jd.value=p.jd||'';jd.style.marginTop='6px';
+    jd.oninput=()=>editingPositions[idx].jd=jd.value;box.appendChild(jd);
+  });
+}
+function addPos(){editingPositions.push({name:'',filled:true,successor:'',jd:'',skills:[],volunteers:[],hours:0});renderPosList();}
+function saveNode(){
+  if(!editing)return;
+  editing.name=f_name.value.trim()||'(sem nome)';editing.leader=f_leader.value.trim();
+  editing.type=f_type.value;editing.health=f_health.value;editing.budget=Number(f_budget.value)||0;
+  editing.activities=f_activities.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  editing.skills=f_skills.value.split(',').map(s=>s.trim()).filter(Boolean);
+  editing.processes=f_processes.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  editing.positions=editingPositions;
+  save();closeNode();render();
+}
+
+function addChildFromModal(){if(!editing)return;const id=editing.id;closeNode();addChild(id);}
+function delFromModal(){if(!editing)return;const id=editing.id;if(id==='root'){alert('Não é possível excluir a caixa raiz (Assembleia).');return;}closeNode();delNode(id);}
+
+/* ---- JSON ---- */
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='organograma-colabore.json';a.click();
+}
+function importJSON(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{data=JSON.parse(rd.result);collapsed.clear();save();render();}catch(e){alert('JSON inválido.');}};
+  rd.readAsText(file);ev.target.value='';
+}
+
+window.addEventListener('beforeprint',function(){
+  if(view!=='org')return;
+  const wrap=document.querySelector('.chartwrap');if(!wrap)return;
+  const inner=wrap.firstElementChild;if(!inner)return;
+  const w=inner.scrollWidth,h=inner.scrollHeight;
+  const scale=Math.min(1,1040/w,720/h);
+  inner.style.transformOrigin='top left';
+  inner.style.transform='scale('+scale+')';
+  wrap.style.height=(h*scale)+'px';
+});
+window.addEventListener('afterprint',function(){
+  const wrap=document.querySelector('.chartwrap');if(!wrap)return;
+  const inner=wrap.firstElementChild;if(inner)inner.style.transform='';
+  wrap.style.height='';
+});
+
+render();
+</script>
+
+
+</body></html>
